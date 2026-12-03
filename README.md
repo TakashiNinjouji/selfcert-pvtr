@@ -1,5 +1,12 @@
 # selfcert-pvtr
 
+> **Moved.** Development continues in
+> [self-assessment-automation/pvtr-selfassess](https://github.com/self-assessment-automation/pvtr-selfassess). The Go module path is now `github.com/self-assessment-automation/pvtr-selfassess`.
+> This repository is kept for the history of the experiment: its commits,
+> pull requests and CI runs, which earlier records link to. It will be
+> archived read-only after 2026-12-08. Please open issues and pull requests
+> in the new repository.
+
 A [Privateer](https://github.com/privateerproj/pvtr) plugin that
 evaluates a project's OpenChain ISO/IEC 5230 and ISO/IEC 18974
 self-certification evidence against the checklists expressed as
