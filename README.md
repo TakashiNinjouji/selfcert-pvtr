@@ -62,7 +62,7 @@ Experimental. The kit's Python evaluator in
 [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example)
 remains the reference. Its CI runs this plugin at a pinned commit and
 compares the 69 results item by item, on the sample project and on the
-kit's minimal example. The feasibility spike is kept in
+kit's minimal example. How the four repositories and the Gemara documents fit together is shown in [self-assessment-automation/lab](https://github.com/self-assessment-automation/lab#how-the-repositories-fit-together). The feasibility spike is kept in
 [spike/](spike/FINDINGS.md).
 
 ## Self-assessment of this repository
