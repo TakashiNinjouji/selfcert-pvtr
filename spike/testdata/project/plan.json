@@ -1,0 +1,43 @@
+{
+  "reviewers": [
+    "maintainer"
+  ],
+  "maxReviewAgeDays": 365,
+  "today": "2026-12-03",
+  "items": [
+    {
+      "id": "OC-5230-01",
+      "evidence": [
+        "POLICY.md"
+      ],
+      "technicalChecks": []
+    },
+    {
+      "id": "OC-18974-20",
+      "evidence": [
+        "SECURITY.md",
+        "PROCEDURES.md"
+      ],
+      "technicalChecks": [
+        "audit",
+        "monitor"
+      ]
+    },
+    {
+      "id": "OC-5230-02",
+      "evidence": [
+        "POLICY.md"
+      ],
+      "technicalChecks": []
+    },
+    {
+      "id": "OC-18974-01",
+      "evidence": [
+        "SECURITY.md"
+      ],
+      "technicalChecks": [
+        "audit"
+      ]
+    }
+  ]
+}
