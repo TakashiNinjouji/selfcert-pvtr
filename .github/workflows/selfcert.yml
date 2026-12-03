@@ -10,8 +10,8 @@ permissions:
   contents: read
 jobs:
   selfcert:
-    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@4532d10aa5432c0e1e8527f3be438a27a98c1d31
+    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@fc81d5c4ca8f17af35106f714f5fbfca927af3b4
     with:
-      kit-ref: 4532d10aa5432c0e1e8527f3be438a27a98c1d31
+      kit-ref: fc81d5c4ca8f17af35106f714f5fbfca927af3b4
       # The tested commit; a pull request's merge commit cannot be fetched by go install.
       pvtr-ref: ${{ github.event.pull_request.head.sha || github.sha }}
