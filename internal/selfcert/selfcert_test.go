@@ -114,8 +114,8 @@ func (f *fixture) load(asOf string) *Project {
 			"parameters":         []any{map[string]any{"id": MaxAgeParameter, "accepted-values": []string{f.maxAge}}}})
 	}
 	f.write("output/gemara-policy.json", map[string]any{
-		"metadata": map[string]any{"id": "FIXTURE-POLICY"},
-		"contacts": map[string]any{"responsible": []any{map[string]any{"name": "maintainer"}}},
+		"metadata":  map[string]any{"id": "FIXTURE-POLICY"},
+		"contacts":  map[string]any{"responsible": []any{map[string]any{"name": "maintainer"}}},
 		"adherence": map[string]any{"assessment-plans": plans},
 	})
 	if len(f.reviews) > 0 {
