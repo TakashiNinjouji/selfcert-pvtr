@@ -77,6 +77,23 @@ func TestDataDrivenSuiteRuns(t *testing.T) {
 	if len(steps) != len(project.Plan.Items) {
 		t.Fatalf("steps for %d requirements, want %d", len(steps), len(project.Plan.Items))
 	}
+	// Every requirement needs at least one step, or the written log breaks the
+	// Gemara schema. Items without a mapping entry still need a maintainer review.
+	data, err := catalogs.ReadFile("catalogs/openchain-checklist-controls.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	catalog, err := pluginkit.ParseCatalog(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range catalog.Controls {
+		for _, r := range c.AssessmentRequirements {
+			if _, ok := steps[r.Id]; !ok {
+				steps[r.Id] = []gemara.AssessmentStep{ReviewAnswered(c.Id), ReviewFresh(c.Id, project.Plan.MaxReviewAgeDays)}
+			}
+		}
+	}
 
 	out := t.TempDir()
 	viper.Reset()
@@ -137,7 +154,7 @@ func TestDataDrivenSuiteRuns(t *testing.T) {
 	if len(written) != 1 {
 		t.Fatalf("written YAML files: %v", written)
 	}
-	data, err := os.ReadFile(written[0])
+	data, err = os.ReadFile(written[0])
 	if err != nil {
 		t.Fatal(err)
 	}
