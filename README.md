@@ -83,15 +83,10 @@ go test ./...
 go build ./cmd/selfcert-pvtr
 ```
 
-## Maintenance
+## License
 
-Maintained by one person, [@TakashiNinjouji](https://github.com/TakashiNinjouji).
-Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
+Apache-2.0. See [LICENSE](LICENSE).
 
 OpenChain is a trademark of the Linux Foundation. This project is not
 affiliated with or endorsed by the OpenChain Project, the Gemara project
 or the Privateer project.
-
-## License
-
-Apache-2.0. See [LICENSE](LICENSE).
