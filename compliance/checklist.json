@@ -1,0 +1,634 @@
+[
+  {
+    "id": "OC-5230-01",
+    "candidateEvidence": [
+      "POLICY.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-02",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-03",
+    "candidateEvidence": [
+      "compliance/records/participants.json",
+      "POLICY.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-04",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-05",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-06",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-07",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-08",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-09",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-10",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-11",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-12",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/records/releases.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-13",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "channelTests"
+      ]
+    }
+  },
+  {
+    "id": "OC-5230-14",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-15",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-16",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-17",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "legalExpertiseConfirmation"
+      ]
+    }
+  },
+  {
+    "id": "OC-5230-18",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-19",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-20",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-21",
+    "candidateEvidence": [
+      "compliance/records/releases.json",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-22",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-23",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-24",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "POLICY.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-25",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-26",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "compliance/records/releases.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-27",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "compliance/records/releases.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-28",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-29",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-30",
+    "candidateEvidence": [
+      "POLICY.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-31",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-32",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-33",
+    "candidateEvidence": [
+      "compliance/records/conformance.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-5230-34",
+    "candidateEvidence": [
+      "compliance/records/conformance.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-01",
+    "candidateEvidence": [
+      "POLICY.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-02",
+    "candidateEvidence": [
+      "compliance/records/participants.json",
+      "POLICY.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-03",
+    "candidateEvidence": [
+      "compliance/records/participants.json",
+      "POLICY.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-04",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-05",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-06",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-07",
+    "candidateEvidence": [
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "reviews"
+      ]
+    }
+  },
+  {
+    "id": "OC-18974-08",
+    "candidateEvidence": [
+      "compliance/records/operations.json",
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "reviews"
+      ]
+    }
+  },
+  {
+    "id": "OC-18974-09",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-10",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-11",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-12",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-13",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-14",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "metricMeasurements"
+      ]
+    }
+  },
+  {
+    "id": "OC-18974-15",
+    "candidateEvidence": [
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "improvements"
+      ]
+    }
+  },
+  {
+    "id": "OC-18974-16",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "threatReviews"
+      ]
+    }
+  },
+  {
+    "id": "OC-18974-17",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/records/releases.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-18",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-19",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-20",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/records/releases.json",
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-21",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "compliance/records/releases.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-22",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "compliance/records/releases.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-23",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "POLICY.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-24",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "channelTests"
+      ]
+    }
+  },
+  {
+    "id": "OC-18974-25",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-26",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-27",
+    "candidateEvidence": [
+      "compliance/records/participants.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-28",
+    "candidateEvidence": [
+      "compliance/records/participants.json",
+      "compliance/records/operations.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji",
+    "recordRequirements": {
+      "compliance/records/operations.json": [
+        "securityExpertiseConfirmation"
+      ]
+    }
+  },
+  {
+    "id": "OC-18974-29",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-30",
+    "candidateEvidence": [
+      "compliance/PROCEDURES.md",
+      "compliance/records/releases.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-31",
+    "candidateEvidence": [
+      "compliance/records/releases.json",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-32",
+    "candidateEvidence": [
+      "POLICY.md",
+      "compliance/PROCEDURES.md"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-33",
+    "candidateEvidence": [
+      "compliance/records/vulnerabilities.json",
+      "compliance/records/releases.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-34",
+    "candidateEvidence": [
+      "compliance/records/conformance.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  },
+  {
+    "id": "OC-18974-35",
+    "candidateEvidence": [
+      "compliance/records/conformance.json"
+    ],
+    "technicalChecks": [],
+    "owner": "TakashiNinjouji"
+  }
+]

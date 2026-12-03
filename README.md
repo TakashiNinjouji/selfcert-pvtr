@@ -65,6 +65,17 @@ compares the 69 results item by item, on the sample project and on the
 kit's minimal example. The feasibility spike is kept in
 [spike/](spike/FINDINGS.md).
 
+## Self-assessment of this repository
+
+This repository uses the [selfcert kit](https://github.com/TakashiNinjouji/selfcert-kit)
+on itself. `kit init` added [POLICY.md](POLICY.md),
+[compliance/](compliance/) and [selfcert.json](selfcert.json), and the
+[selfcert workflow](.github/workflows/selfcert.yml) evaluates them on each
+change with the kit and with this plugin. The policy is the kit's
+template and has not been adopted: its `TODO:` lines are still open and no
+review is recorded, so all 69 items are `Needs Review`. This is the state
+in which any project starts.
+
 ## Build
 
 ```bash

@@ -1,0 +1,17 @@
+name: selfcert
+# Evaluate this repository's own OpenChain self-assessment with the
+# selfcert kit, and compare the results with this plugin at the same commit.
+# It never declares conformance.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selfcert:
+    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@4532d10aa5432c0e1e8527f3be438a27a98c1d31
+    with:
+      kit-ref: 4532d10aa5432c0e1e8527f3be438a27a98c1d31
+      # The tested commit; a pull request's merge commit cannot be fetched by go install.
+      pvtr-ref: ${{ github.event.pull_request.head.sha || github.sha }}
