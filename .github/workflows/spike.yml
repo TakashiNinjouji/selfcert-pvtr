@@ -1,0 +1,77 @@
+name: spike
+on:
+  push:
+    branches: ['spike/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sdk:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+        working-directory: spike
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - name: Resolve modules
+        run: go mod tidy
+      - name: Vet and test
+        run: |
+          mkdir -p out
+          go vet ./...
+          SPIKE_OUT="$PWD/out" go test -v -count=1 ./... 2>&1 | tee out/test.log
+      - name: Validate written logs against Gemara v1.6.0
+        if: ${{ !cancelled() }}
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" go install cuelang.org/go/cmd/cue@v0.15.1
+          git clone --quiet --depth 1 --branch v1.6.0 https://github.com/gemaraproj/gemara "$RUNNER_TEMP/gemara"
+          test "$(git -C "$RUNNER_TEMP/gemara" rev-parse HEAD)" = 14a8b1c02e1b7152781c0af7b6bcd07012f9763c
+          status=0
+          for f in out/*.json; do
+            echo "== $f"
+            (cd "$RUNNER_TEMP/gemara" && "$RUNNER_TEMP/bin/cue" vet -c -d '#EvaluationLog' . "$GITHUB_WORKSPACE/spike/$f") 2>&1 | cut -c1-400 \
+              | tee -a out/cue.log || status=1
+          done
+          exit $status
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: spike-sdk
+          path: |
+            spike/go.mod
+            spike/go.sum
+            spike/out/
+  generate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install pvtr v0.24.3
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/privateerproj/pvtr/e7353991ba2930c598c4116ab7463c3a2b8d7d4e/install.sh -o "$RUNNER_TEMP/install.sh"
+          PVTR_VERSION=v0.24.3 bash "$RUNNER_TEMP/install.sh" -p "$RUNNER_TEMP/bin" -y
+          "$RUNNER_TEMP/bin/pvtr" version || "$RUNNER_TEMP/bin/pvtr" --version || true
+      - name: Generate a plugin scaffold from the checklist catalog
+        continue-on-error: true
+        run: |
+          "$RUNNER_TEMP/bin/pvtr" generate-plugin \
+            --source-path spike/catalogs/openchain-checklist-controls.json \
+            --service-name selfcert --organization TakashiNinjouji \
+            --output-dir "$RUNNER_TEMP/generated" 2>&1 | tee "$RUNNER_TEMP/generate.log"
+          find "$RUNNER_TEMP/generated" -type f | head -50
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: spike-generate
+          path: |
+            ${{ runner.temp }}/generate.log
+            ${{ runner.temp }}/generated/
+          if-no-files-found: warn

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "OC-5230-01",
+    "answer": "yes",
+    "reviewer": "maintainer",
+    "reviewedAt": "2026-12-03",
+    "rationale": "Adopted",
+    "evidence": [
+      {
+        "path": "POLICY.md",
+        "sha256": "c16cb58f9bf6174c500cbdc6cff9073e858be87ecd8a725f705bc6cab5f17829"
+      }
+    ]
+  },
+  {
+    "id": "OC-18974-20",
+    "answer": "yes",
+    "reviewer": "maintainer",
+    "reviewedAt": "2026-12-01",
+    "rationale": "Monitored",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "ab997f5b2db43b89895c02a3c7d625ccc850a9299133689a85313208fe203fc9"
+      },
+      {
+        "path": "PROCEDURES.md",
+        "sha256": "64c7daf7a1555faf157f14fcba8bf9f510ba505fa32884b6588760f8525d270e"
+      }
+    ]
+  },
+  {
+    "id": "OC-5230-02",
+    "answer": "pending"
+  },
+  {
+    "id": "OC-18974-01",
+    "answer": "yes",
+    "reviewer": "maintainer",
+    "reviewedAt": "2026-12-02",
+    "rationale": "Edited later",
+    "evidence": [
+      {
+        "path": "SECURITY.md",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  }
+]

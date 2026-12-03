@@ -22,8 +22,10 @@ questions:
    start-up?
 3. Can `pvtr generate-plugin` produce a scaffold from those catalogs?
 
-The answers decide whether the evaluator moves to this plugin. Until then
-the kit's Python evaluator in
+All three were answered yes, with gaps in the SDK output.
+[Spike findings](spike/FINDINGS.md) The evaluator therefore moves to this
+plugin, with local supplements where the SDK falls short. Until it matches
+the results, the kit's Python evaluator in
 [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example)
 remains the reference.
 
