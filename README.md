@@ -1,33 +1,51 @@
 # selfcert-pvtr
 
-A planned [Privateer](https://github.com/privateerproj/pvtr) plugin that
-evaluates self-assessment records against the OpenChain ISO/IEC 5230 and
-ISO/IEC 18974 self-certification checklists, expressed as
+A [Privateer](https://github.com/privateerproj/pvtr) plugin that
+evaluates a project's OpenChain ISO/IEC 5230 and ISO/IEC 18974
+self-certification evidence against the checklists expressed as
 [Gemara](https://gemara.openssf.org) catalogs. It does not certify
 anything or issue a declaration.
 
-The plugin is meant to replace the Python evaluator of the
-[selfcert kit](https://github.com/TakashiNinjouji/selfcert-example/tree/main/kit).
-It reads the project's configuration and records as data, so that a
-project adapts the evaluation by editing files rather than code.
+## Inputs
+
+| Input | Gemara layer | Source |
+| --- | --- | --- |
+| Checklist guidance and controls | L1 Guidance Catalog, L2 Control Catalog | Embedded copies of the selfcert kit's catalogs, pinned by digest |
+| Reviewers, review age, technical checks per question | L3 Policy | `<output>/gemara-policy.json`, written by the kit |
+| Maintainer answers and the files they reviewed | L5 Evaluation Logs, one per reviewer | `<output>/gemara-reviews-<login>.json`, written by the kit |
+| Evidence files per question, record fields, record locations | Local supplement | The kit's evidence mapping and `selfcert.json` |
+| Technical and project-specific check outcomes | Local supplement | Technical results and `<output>/project-checks.json` |
+
+The local supplements cover what a Gemara v1.6.0 Policy cannot state.
+They are referenced from the Policy's `mapping-references`.
+
+## Use
+
+```bash
+go install github.com/TakashiNinjouji/selfcert-pvtr/cmd/selfcert-pvtr@<commit>
+selfcert-pvtr evaluate --root . --out output/pvtr-checklist-evaluation.json
+```
+
+`evaluate` runs the steps through the Privateer SDK and writes one Gemara
+v1.6.0 Evaluation Log. It corrects three things the SDK writes
+differently: the SDK writes a list of logs stamped `v1.5.0`, and takes an
+assessment's message from the last step rather than from the step that
+decided the result. The plugin also serves `pvtr` as usual.
+
+Each requirement runs nine rules in order: the maintainer answer, the
+technical checks, project-specific checks, an authorized reviewer with a
+rationale, review age, reviewed evidence digests, record completeness, the
+18-month conformance review date for two questions, and completeness of
+the standard for the two affirmations.
 
 ## Status
 
-Feasibility spike. Nothing here is usable yet. The spike checks three
-questions:
-
-1. Can the Privateer SDK read the checklist catalogs written for Gemara
-   v1.6.0?
-2. Can the plugin build its requirement-to-steps table from data read at
-   start-up?
-3. Can `pvtr generate-plugin` produce a scaffold from those catalogs?
-
-All three were answered yes, with gaps in the SDK output.
-[Spike findings](spike/FINDINGS.md) The evaluator therefore moves to this
-plugin, with local supplements where the SDK falls short. Until it matches
-the results, the kit's Python evaluator in
+Experimental. The kit's Python evaluator in
 [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example)
-remains the reference.
+remains the reference. Its CI runs this plugin at a pinned commit and
+compares the 69 results item by item, on the sample project and on the
+kit's minimal example. The feasibility spike is kept in
+[spike/](spike/FINDINGS.md).
 
 ## Build
 
