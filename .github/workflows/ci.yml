@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  # selfcert-kit commit whose minimal example the pvtr job evaluates
+  KIT_REF: 74bc8b101c94b4462b536ee074f435e76b50c7ce
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -39,3 +42,73 @@ jobs:
       - name: Build
         if: ${{ !cancelled() }}
         run: go build -trimpath -o bin/selfcert-pvtr ./cmd/selfcert-pvtr
+  pvtr:
+    # Run the plugin from the Privateer CLI on the selfcert kit's minimal
+    # example. Not a required check.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: TakashiNinjouji/selfcert-kit
+          ref: ${{ env.KIT_REF }}
+          path: .kit
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version: '1.26.11'
+          cache: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12.14'
+      - name: Write the kit's Gemara documents for the example
+        working-directory: .kit/examples/minimal
+        run: |
+          python ../../evaluate/selfcert.py evaluate --as-of 2026-12-03
+          python ../../export/gemara.py policy
+          python ../../export/gemara.py reviews
+      - name: Install pvtr v0.24.3 and the plugin
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/privateerproj/pvtr/e7353991ba2930c598c4116ab7463c3a2b8d7d4e/install.sh -o "$RUNNER_TEMP/install.sh"
+          PVTR_VERSION=v0.24.3 bash "$RUNNER_TEMP/install.sh" -p "$RUNNER_TEMP/bin" -y
+          mkdir -p "$RUNNER_TEMP/plugins"
+          go build -trimpath -o "$RUNNER_TEMP/plugins/selfcert-pvtr" ./cmd/selfcert-pvtr
+          cat > "$RUNNER_TEMP/plugins/plugins.json" <<'JSON'
+          {"plugins": {"TakashiNinjouji/selfcert-pvtr@local": {"name": "TakashiNinjouji/selfcert-pvtr", "version": "local", "binaryPath": "selfcert-pvtr"}}}
+          JSON
+      - name: Run from pvtr
+        run: |
+          cat > "$RUNNER_TEMP/config.yml" <<YAML
+          loglevel: info
+          write: true
+          write-directory: $RUNNER_TEMP/results
+          output: gemara
+          services:
+            example:
+              plugin: TakashiNinjouji/selfcert-pvtr
+              policy:
+                catalogs: [OPENCHAIN-SELFCERT]
+                applicability: [project]
+              vars:
+                root: $GITHUB_WORKSPACE/.kit/examples/minimal
+                as-of: "2026-12-03"
+          YAML
+          set +e
+          "$RUNNER_TEMP/bin/pvtr" run -c "$RUNNER_TEMP/config.yml" -b "$RUNNER_TEMP/plugins" 2>&1 | tee "$RUNNER_TEMP/pvtr.log"
+          code=${PIPESTATUS[0]}
+          set -e
+          echo "pvtr exit code: $code"
+          find "$RUNNER_TEMP/results" -type f | tee "$RUNNER_TEMP/written.txt"
+          # Items that are not Passed make pvtr exit non-zero; the run must still write results.
+          test -s "$RUNNER_TEMP/written.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: pvtr-run
+          path: |
+            ${{ runner.temp }}/pvtr.log
+            ${{ runner.temp }}/config.yml
+            ${{ runner.temp }}/results/
+          if-no-files-found: warn
