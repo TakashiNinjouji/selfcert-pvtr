@@ -13,11 +13,13 @@ anything or issue a declaration.
 | Checklist guidance and controls | L1 Guidance Catalog, L2 Control Catalog | Embedded copies of the selfcert kit's catalogs, pinned by digest |
 | Reviewers, review age, technical checks per question | L3 Policy | `<output>/gemara-policy.json`, written by the kit |
 | Maintainer answers and the files they reviewed | L5 Evaluation Logs, one per reviewer | `<output>/gemara-reviews-<login>.json`, written by the kit |
+| Technical check results | L5 Evaluation Log of the L2 catalog of checks | `<output>/gemara-technical-evaluation.json`, written by the kit |
+| Project-specific check outcomes and project conditions | L5 Evaluation Log | `<output>/gemara-project-checks.json`, written by the kit |
 | Evidence files per question, record fields, record locations | Local supplement | The kit's evidence mapping and `selfcert.json` |
-| Technical and project-specific check outcomes | Local supplement | Technical results and `<output>/project-checks.json` |
 
 The local supplements cover what a Gemara v1.6.0 Policy cannot state.
-They are referenced from the Policy's `mapping-references`.
+They are referenced from the Policy's `mapping-references` and listed in
+the kit's [GEMARA-SUPPLEMENTS.md](https://github.com/TakashiNinjouji/selfcert-kit/blob/main/GEMARA-SUPPLEMENTS.md).
 
 ## Use
 

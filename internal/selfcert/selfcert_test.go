@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -33,7 +34,6 @@ func newFixture(t *testing.T) *fixture {
 	f.write("selfcert.json", map[string]any{
 		"target": map[string]any{"id": "fixture", "name": "fixture"}, "timezone": "Asia/Tokyo",
 		"mapping": "compliance/checklist.json", "reviews": "compliance/records/assessments.json",
-		"technicalResults": "compliance/technical-results.json",
 		"records": map[string]any{"participants": "compliance/records/participants.json",
 			"conformance": "compliance/records/conformance.json"},
 		"output": "output",
@@ -124,10 +124,20 @@ func (f *fixture) load(asOf string) *Project {
 			"evaluations": f.reviews,
 		})
 	}
-	if f.results == nil {
-		f.results = []map[string]any{}
+	_ = os.Remove(filepath.Join(f.root, "output/gemara-technical-evaluation.json"))
+	if len(f.results) > 0 {
+		var evals []any
+		for _, r := range f.results {
+			result := map[int]string{0: Passed, 127: Unknown}[r["exit"].(int)]
+			if result == "" {
+				result = Failed
+			}
+			evals = append(evals, map[string]any{"result": result, "message": "exit",
+				"control": map[string]any{"reference-id": TechnicalID, "entry-id": "CHECK-" + strings.ToUpper(r["id"].(string))}})
+		}
+		f.write("output/gemara-technical-evaluation.json", map[string]any{
+			"metadata": map[string]any{"id": TechnicalID + "-EVAL", "type": "EvaluationLog"}, "evaluations": evals})
 	}
-	f.write("compliance/technical-results.json", f.results)
 	p, err := Load(data.Files, data.GuidancePath, data.ControlsPath, Options{Root: f.root, AsOf: asOf})
 	if err != nil {
 		f.t.Fatal(err)
@@ -217,9 +227,39 @@ func TestNoAnswerFailsAndUnauthorizedNeedsReview(t *testing.T) {
 func TestProjectCheckIssuesAreUnknown(t *testing.T) {
 	f := newFixture(t)
 	f.review("OC-18974-17", "Passed", "2026-12-01")
-	f.write("output/project-checks.json", map[string]any{"items": map[string]any{"OC-18974-17": []string{"no scan"}}})
+	f.write("output/gemara-project-checks.json", map[string]any{
+		"metadata": map[string]any{"id": CatalogID + "-PROJECT-CHECKS", "type": "EvaluationLog"},
+		"evaluations": []any{map[string]any{"result": Unknown, "message": "no scan",
+			"control": map[string]any{"reference-id": CatalogID, "entry-id": "OC-18974-17"}}}})
 	if r := result(f.load("2026-12-03").Evaluate(), "OC-18974-17"); r != Unknown {
 		t.Fatalf("result %s, want Unknown", r)
+	}
+}
+
+func TestConditionsComeFromProjectChecks(t *testing.T) {
+	f := newFixture(t)
+	f.write("compliance/checklist.json", func() []map[string]any {
+		var m []map[string]any
+		for _, id := range ids() {
+			e := map[string]any{"id": id, "candidateEvidence": []string{"POLICY.md"}}
+			if id == "OC-5230-01" {
+				e["conditionalEvidence"] = map[string]any{"binaryDistributed": []string{"BINARY.md"}}
+			}
+			m = append(m, e)
+		}
+		return m
+	}())
+	f.review("OC-5230-01", "Passed", "2026-12-01")
+	if r := result(f.load("2026-12-03").Evaluate(), "OC-5230-01"); r != Passed {
+		t.Fatalf("without the condition: %s", r)
+	}
+	f.write("output/gemara-project-checks.json", map[string]any{
+		"metadata": map[string]any{"id": CatalogID + "-PROJECT-CHECKS", "type": "EvaluationLog"},
+		"evaluations": []any{map[string]any{"result": NotRun, "message": "conditions",
+			"control":         map[string]any{"reference-id": CatalogID, "entry-id": "OC-5230-02"},
+			"assessment-logs": []any{map[string]any{"evidence": []any{map[string]any{"id": "condition-binaryDistributed", "type": "Condition", "payload": true}}}}}}})
+	if r := result(f.load("2026-12-03").Evaluate(), "OC-5230-01"); r != NeedsReview {
+		t.Fatalf("with the condition the binary review is required: %s", r)
 	}
 }
 
