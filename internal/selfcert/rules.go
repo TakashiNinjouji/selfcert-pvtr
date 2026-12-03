@@ -142,10 +142,8 @@ func (p *Project) rules(item Item, conformance map[string]any) map[string]Outcom
 		return out
 	}
 
-	if issues := p.Checks.Items[item.ID]; len(issues) > 0 {
-		out["project-checks"] = Outcome{Unknown, strings.Join(issues, "; ")}
-	} else if _, ok := p.Checks.Items[item.ID]; ok {
-		out["project-checks"] = Outcome{Passed, "Project-specific checks reported no issue"}
+	if o, ok := p.Checks.Items[item.ID]; ok {
+		out["project-checks"] = o
 	}
 
 	if !p.Reviewers[review.Reviewer] || strings.TrimSpace(review.Rationale) == "" {
@@ -240,9 +238,6 @@ func (p *Project) evidence(r Review, required []string) Outcome {
 			issues = append(issues, "Required candidate evidence not reviewed")
 			break
 		}
-	}
-	for _, path := range required {
-		issues = append(issues, p.Checks.Evidence[path]...)
 	}
 	if len(issues) > 0 {
 		return Outcome{NeedsReview, strings.Join(issues, "; ")}
