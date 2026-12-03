@@ -23,6 +23,7 @@ import (
 // Gemara identifiers shared with the selfcert kit.
 const (
 	CatalogID         = "OPENCHAIN-SELFCERT"
+	TechnicalID       = "SELFCERT-TECHNICAL-CHECKS"
 	GuidanceID        = "OPENCHAIN-SELFCERT-GUIDANCE"
 	ReviewMethod      = "EV-REVIEW"
 	CheckMethodPrefix = "EV-CHECK-"
@@ -38,11 +39,10 @@ type Config struct {
 		ID   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"target"`
-	Timezone         string `json:"timezone"`
-	Mapping          string `json:"mapping"`
-	Reviews          string `json:"reviews"`
-	TechnicalResults string `json:"technicalResults"`
-	Records          struct {
+	Timezone string `json:"timezone"`
+	Mapping  string `json:"mapping"`
+	Reviews  string `json:"reviews"`
+	Records  struct {
 		Participants string   `json:"participants"`
 		Conformance  string   `json:"conformance"`
 		Operational  []string `json:"operational"`
@@ -85,11 +85,11 @@ type Review struct {
 	Evidence   []Evidence
 }
 
-// ProjectChecks are the outcomes of project-specific checks, a local supplement.
+// ProjectChecks are the outcomes of project-specific checks, read from the
+// kit's gemara-project-checks.json Evaluation Log. They apply to yes answers.
 type ProjectChecks struct {
-	Conditions map[string]bool     `json:"conditions"`
-	Items      map[string][]string `json:"items"`
-	Evidence   map[string][]string `json:"evidence"`
+	Conditions map[string]bool
+	Items      map[string]Outcome
 }
 
 // Project is everything the evaluation reads.
@@ -321,19 +321,12 @@ func Load(catalogFS fs.FS, guidancePath, controlsPath string, opt Options) (*Pro
 	if err := p.loadReviews(); err != nil {
 		return nil, err
 	}
-	var technical []struct {
-		ID   string `json:"id"`
-		Exit int    `json:"exit"`
+	out := filepath.Join(root, filepath.FromSlash(p.Config.Output))
+	if err := p.loadTechnical(filepath.Join(out, "gemara-technical-evaluation.json")); err != nil {
+		return nil, err
 	}
-	if err := readJSON(filepath.Join(root, filepath.FromSlash(p.Config.TechnicalResults)), &technical); err != nil {
-		return nil, fmt.Errorf("technical results: %w", err)
-	}
-	for _, t := range technical {
-		p.Technical[t.ID] = t.Exit
-	}
-	checksPath := filepath.Join(root, filepath.FromSlash(p.Config.Output), "project-checks.json")
-	if err := readJSON(checksPath, &p.Checks); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return nil, fmt.Errorf("project checks: %w", err)
+	if err := p.loadProjectChecks(filepath.Join(out, "gemara-project-checks.json")); err != nil {
+		return nil, err
 	}
 	return p, nil
 }
@@ -416,6 +409,94 @@ func (p *Project) loadReviews() error {
 					Path: ev.Source.Coordinate, SHA256: strings.TrimPrefix(ev.Source.Digest, "sha256:")})
 			}
 			p.Reviews[id] = r
+		}
+	}
+	return nil
+}
+
+// checkLog holds the parts of a kit Evaluation Log of checks the plugin uses.
+type checkLog struct {
+	Metadata struct {
+		ID   string `json:"id"`
+		Type string `json:"type"`
+	} `json:"metadata"`
+	Evaluations []struct {
+		Result  string `json:"result"`
+		Message string `json:"message"`
+		Control struct {
+			ReferenceID string `json:"reference-id"`
+			EntryID     string `json:"entry-id"`
+		} `json:"control"`
+		AssessmentLogs []struct {
+			Evidence []struct {
+				ID      string `json:"id"`
+				Type    string `json:"type"`
+				Payload any    `json:"payload"`
+			} `json:"evidence"`
+		} `json:"assessment-logs"`
+	} `json:"evaluations"`
+}
+
+func readCheckLog(path, id string) (*checkLog, error) {
+	var log checkLog
+	if err := readJSON(path, &log); err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	if log.Metadata.Type != "EvaluationLog" || log.Metadata.ID != id {
+		return nil, fmt.Errorf("%s: not the Evaluation Log %s", filepath.Base(path), id)
+	}
+	return &log, nil
+}
+
+// loadTechnical reads the Evaluation Log of the technical checks. Passed is
+// exit 0, Failed a non-zero exit and Unknown a missing result (127).
+func (p *Project) loadTechnical(path string) error {
+	log, err := readCheckLog(path, TechnicalID+"-EVAL")
+	if err != nil || log == nil {
+		return err
+	}
+	for _, e := range log.Evaluations {
+		check := strings.ToLower(strings.TrimPrefix(e.Control.EntryID, "CHECK-"))
+		if e.Control.ReferenceID != TechnicalID || check == "" {
+			return fmt.Errorf("technical log names %s/%s", e.Control.ReferenceID, e.Control.EntryID)
+		}
+		switch e.Result {
+		case Passed:
+			p.Technical[check] = 0
+		case Failed:
+			p.Technical[check] = 1
+		default:
+			p.Technical[check] = 127
+		}
+	}
+	return nil
+}
+
+// loadProjectChecks reads the outcomes of project-specific checks and the
+// project conditions recorded as their evidence.
+func (p *Project) loadProjectChecks(path string) error {
+	p.Checks = ProjectChecks{Conditions: map[string]bool{}, Items: map[string]Outcome{}}
+	log, err := readCheckLog(path, CatalogID+"-PROJECT-CHECKS")
+	if err != nil || log == nil {
+		return err
+	}
+	for _, e := range log.Evaluations {
+		if e.Control.ReferenceID != CatalogID {
+			return fmt.Errorf("project checks name %s/%s", e.Control.ReferenceID, e.Control.EntryID)
+		}
+		for _, a := range e.AssessmentLogs {
+			for _, ev := range a.Evidence {
+				if ev.Type == "Condition" {
+					v, _ := ev.Payload.(bool)
+					p.Checks.Conditions[strings.TrimPrefix(ev.ID, "condition-")] = v
+				}
+			}
+		}
+		if e.Result != NotRun {
+			p.Checks.Items[e.Control.EntryID] = Outcome{e.Result, e.Message}
 		}
 	}
 	return nil

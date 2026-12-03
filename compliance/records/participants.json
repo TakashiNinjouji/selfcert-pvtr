@@ -1,0 +1,22 @@
+{
+  "participants": [
+    {
+      "name": "TakashiNinjouji",
+      "roles": [
+        "maintainer",
+        "license compliance",
+        "security assurance",
+        "release approval"
+      ],
+      "requiredCompetencies": [
+        "license obligations",
+        "dependency inventory",
+        "vulnerability triage",
+        "CI operation"
+      ],
+      "competenceAssessment": null,
+      "awarenessAcknowledgement": null,
+      "resourceAssessment": null
+    }
+  ]
+}
