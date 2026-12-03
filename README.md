@@ -30,8 +30,23 @@ selfcert-pvtr evaluate --root . --out output/pvtr-checklist-evaluation.json
 v1.6.0 Evaluation Log. It corrects three things the SDK writes
 differently: the SDK writes a list of logs stamped `v1.5.0`, and takes an
 assessment's message from the last step rather than from the step that
-decided the result. The plugin also has the SDK's standard commands;
-running it from `pvtr` is not yet tested.
+decided the result.
+
+It also runs from the Privateer CLI. CI installs pvtr v0.24.3, registers
+the plugin in a local `plugins.json` and runs it on the selfcert kit's
+minimal example; pvtr reports 0 Passed, 69 Warnings (`Needs Review`) and
+writes the SDK's Gemara output:
+
+```yaml
+services:
+  example:
+    plugin: TakashiNinjouji/selfcert-pvtr
+    policy:
+      catalogs: [OPENCHAIN-SELFCERT]
+      applicability: [project]
+    vars:
+      root: /path/to/project
+```
 
 Each requirement runs nine rules in order: the maintainer answer, the
 technical checks, project-specific checks, an authorized reviewer with a
