@@ -9,3 +9,12 @@ func TestDefaultVersion(t *testing.T) {
 		t.Fatalf("version = %q, want dev", version)
 	}
 }
+
+func TestEvaluateCommandFlags(t *testing.T) {
+	cmd := evaluateCommand(nil, nil, nil)
+	for _, name := range []string{"root", "config", "as-of", "policy", "out"} {
+		if cmd.Flags().Lookup(name) == nil {
+			t.Errorf("missing flag --%s", name)
+		}
+	}
+}
