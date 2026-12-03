@@ -24,10 +24,18 @@ jobs:
         run: |
           python -m pip install --quiet reuse==5.1.1
           reuse lint
+      - name: Check module files
+        run: |
+          go mod tidy
+          if [ -n "$(git status --porcelain go.mod go.sum)" ]; then
+            echo '--- go.mod'; cat go.mod; echo '--- go.sum'; cat go.sum; exit 1
+          fi
       - name: Vet and test
+        if: ${{ !cancelled() }}
         run: |
           test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
           go vet ./...
           go test ./...
       - name: Build
+        if: ${{ !cancelled() }}
         run: go build -trimpath -o bin/selfcert-pvtr ./cmd/selfcert-pvtr
