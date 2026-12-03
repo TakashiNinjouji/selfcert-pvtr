@@ -34,10 +34,9 @@ jobs:
           git clone --quiet --depth 1 --branch v1.6.0 https://github.com/gemaraproj/gemara "$RUNNER_TEMP/gemara"
           test "$(git -C "$RUNNER_TEMP/gemara" rev-parse HEAD)" = 14a8b1c02e1b7152781c0af7b6bcd07012f9763c
           status=0
-          for f in out/*; do
-            case "$f" in *.log) continue ;; esac
+          for f in out/*.json; do
             echo "== $f"
-            (cd "$RUNNER_TEMP/gemara" && "$RUNNER_TEMP/bin/cue" vet -c -d '#EvaluationLog' . "$GITHUB_WORKSPACE/spike/$f") 2>&1 \
+            (cd "$RUNNER_TEMP/gemara" && "$RUNNER_TEMP/bin/cue" vet -c -d '#EvaluationLog' . "$GITHUB_WORKSPACE/spike/$f") 2>&1 | cut -c1-400 \
               | tee -a out/cue.log || status=1
           done
           exit $status

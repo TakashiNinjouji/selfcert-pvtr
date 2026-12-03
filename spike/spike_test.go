@@ -5,12 +5,14 @@ package spike
 import (
 	"embed"
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/gemaraproj/go-gemara"
+	"github.com/goccy/go-yaml"
 	"github.com/privateerproj/privateer-sdk/config"
 	"github.com/privateerproj/privateer-sdk/pluginkit"
 	"github.com/spf13/viper"
@@ -95,6 +97,9 @@ func TestDataDrivenSuiteRuns(t *testing.T) {
 		t.Fatalf("AddReferenceCatalogs: %v", err)
 	}
 	o.AddLoader(func(*config.Config) (any, error) { return project, nil })
+	o.AddTargetBuilder(func(*config.Config) gemara.Resource {
+		return gemara.Resource{Id: "fixture-project", Name: "fixture-project", Type: gemara.Software}
+	})
 	if err := o.AddEvaluationSuite(catalogID, nil, steps); err != nil {
 		t.Fatalf("AddEvaluationSuite: %v", err)
 	}
@@ -126,16 +131,25 @@ func TestDataDrivenSuiteRuns(t *testing.T) {
 		}
 	}
 
-	// Keep the written Gemara output for schema validation in CI.
-	files, _ := filepath.Glob(filepath.Join(out, "*", "*"))
-	files2, _ := filepath.Glob(filepath.Join(out, "*"))
-	t.Logf("written: %v %v", files, files2)
+	// The gemara output is a YAML list of Evaluation Logs, one per suite.
+	// Write each log as its own JSON file for schema validation in CI.
+	written, _ := filepath.Glob(filepath.Join(out, "*", "*.yaml"))
+	if len(written) != 1 {
+		t.Fatalf("written YAML files: %v", written)
+	}
+	data, err := os.ReadFile(written[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	var logs []map[string]any
+	if err := yaml.Unmarshal(data, &logs); err != nil {
+		t.Fatalf("output is not a list of logs: %v", err)
+	}
+	t.Logf("output holds %d log(s); gemara-version %v", len(logs), logs[0]["metadata"].(map[string]any)["gemara-version"])
 	if dir := os.Getenv("SPIKE_OUT"); dir != "" {
-		for _, f := range append(files, files2...) {
-			if info, err := os.Stat(f); err == nil && !info.IsDir() {
-				data, _ := os.ReadFile(f)
-				_ = os.WriteFile(filepath.Join(dir, filepath.Base(f)), data, 0o644)
-			}
+		for i, doc := range logs {
+			j, _ := json.MarshalIndent(doc, "", "  ")
+			_ = os.WriteFile(filepath.Join(dir, fmt.Sprintf("log-%d.json", i)), j, 0o644)
 		}
 	}
 }
